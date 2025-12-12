@@ -1,0 +1,389 @@
+:root{
+  --bg: #aedcff;
+  --card: #ffffff;
+  --accent: #7ec8ff;
+  --muted: #6b7b8c;
+  --shadow: 0 8px 20px rgba(60,90,120,0.08);
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+}
+
+*{ box-sizing:border-box }
+
+html,body{ height:100% }
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#f5fbff);
+  color:#08354b;
+}
+/* Add to your style.css */
+body {
+  opacity: 1;
+  transition: opacity 0.6s ease-in-out;
+}
+
+body.fade-out {
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out; /* slow fade */
+}
+
+
+/* Center page layout */
+.page-center{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+.card{
+  background:var(--card);
+  padding:28px;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  max-width:420px;
+  width:92%;
+}
+
+.title{ margin:0; font-size:28px; text-align:center }
+.subtitle{ color:var(--muted); text-align:center; margin-top:8px }
+
+.form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:14px;
+}
+.form label{ font-size:13px; color:var(--muted) }
+.form input{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #d6e9f8;
+  font-size:16px;
+}
+.btn{
+  background:linear-gradient(90deg,var(--accent),#a7d9ff);
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.small{ padding:8px 12px; font-size:14px }
+.feedback{ color:#b02a37; margin-top:10px }
+.hint{ font-size:13px; color:var(--muted) }
+
+/* Surprise page */
+.surprise-page{ min-height:100vh; padding:28px; overflow:hidden }
+.surprise-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.surprise-header h1{ margin:0; font-size:22px }
+
+.letter{ max-width:900px }
+.letter h2{ margin-top:0 }
+.letter p{ line-height:1.6; color:#214a62 }
+
+.photos{ margin-top:18px }
+.carousel{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.photo-frame{
+  width:280px;
+  height:180px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position: center 25%; 
+}
+.car-btn{
+  background:transparent;
+  border:1px solid rgba(8,53,75,0.06);
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.footer{ margin-top:18px; text-align:center }
+
+
+/* ----------------------------------------------------- */
+/* 🎈 COLORFUL BALLOONS WITH SINGLE FLOWING STRINGS     */
+/* ----------------------------------------------------- */
+
+/* Balloons */
+#balloons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -200px;
+  width: 90px;
+  height: 110px;
+  border-radius: 60% 60% 55% 55%;
+  transform-origin: center bottom;
+  opacity: 0.95;
+  animation: rise 8s linear infinite;
+  z-index: 1000;
+  overflow: visible !important;
+  
+}
+
+/* PASTEL BALLOON COLORS */
+.balloon.c1 { background: linear-gradient(180deg, #ffb3ba, #ff8a94); } /* Pastel Pink */
+.balloon.c2 { background: linear-gradient(180deg, #baffc9, #8affa1); } /* Pastel Green */
+.balloon.c3 { background: linear-gradient(180deg, #bae1ff, #8acbff); } Pastel Blue
+.balloon.c4 { background: linear-gradient(180deg, #ffffba, #ffff8a); } /* Pastel Yellow */
+.balloon.c5 { background: linear-gradient(180deg, #d9baff, #c28aff); } /* Pastel Purple */
+.balloon.c6 { background: linear-gradient(180deg, #ffdfba, #ffcc8a); } /* Pastel Orange */
+.balloon.c7 { background: linear-gradient(180deg, #ffb3ff, #ff8aff); } /* Pastel Magenta */
+.balloon.c8 { background: linear-gradient(180deg, #b5ead7, #8fd8b5); } Pastel Mint
+
+/* SINGLE FLOWING STRING PER BALLOON */
+/* SINGLE FLOWING STRING PER BALLOON - FIXED FOR REALISTIC WAVE */
+.balloon::before {
+  content: '';
+  position: absolute;
+  top: 60%; /* bottom of balloon */
+  left: 50%;
+  width: 1px;        /* string width */
+  height: 100px;     /* string length */
+  background-color: rgba(201, 201, 201, 0.445);
+  border-radius: 1px;
+  z-index: 1;         /* behind balloon */
+  transform-origin: top center;
+  animation: stringWave 3s ease-in-out infinite;
+}
+
+/* Each balloon color defines the string color */
+.balloon.c1::before { color: rgba(255, 100, 120, 0.8); }
+.balloon.c2::before { color: rgba(100, 200, 130, 0.8); }
+.balloon.c3::before { color: rgba(100, 160, 255, 0.8); }
+.balloon.c4::before { color: rgba(255, 220, 100, 0.8); }
+.balloon.c5::before { color: rgba(180, 120, 255, 0.8); }
+.balloon.c6::before { color: rgba(255, 170, 100, 0.8); }
+.balloon.c7::before { color: rgba(255, 100, 220, 0.8); }
+.balloon.c8::before { color: rgba(100, 220, 180, 0.8); }
+
+/* Only sway and rotate horizontally, no translateY */
+@keyframes stringSway {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  20%  { transform: translateX(-48%) rotate(-5deg); }
+  40%  { transform: translateX(-52%) rotate(5deg); }
+  60%  { transform: translateX(-48%) rotate(-5deg); }
+  80%  { transform: translateX(-52%) rotate(5deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+
+/* String colors matching balloon colors */
+.balloon.c1::before { 
+  border-color: rgba(255, 100, 120, 0.8);
+  height: 180px;
+  animation-duration: 3.8s;
+}
+.balloon.c2::before { 
+  border-color: rgba(100, 200, 130, 0.8);
+  height: 220px;
+  animation-duration: 4.2s;
+}
+.balloon.c3::before { 
+  border-color: rgba(100, 160, 255, 0.8);
+  height: 160px;
+  animation-duration: 3.5s;
+}
+.balloon.c4::before { 
+  border-color: rgba(255, 220, 100, 0.8);
+  height: 200px;
+  animation-duration: 4.0s;
+}
+.balloon.c5::before { 
+  border-color: rgba(180, 120, 255, 0.8);
+  height: 190px;
+  animation-duration: 3.9s;
+}
+.balloon.c6::before { 
+  border-color: rgba(255, 170, 100, 0.8);
+  height: 170px;
+  animation-duration: 3.7s;
+}
+.balloon.c7::before { 
+  border-color: rgba(255, 100, 220, 0.8);
+  height: 210px;
+  animation-duration: 4.1s;
+}
+.balloon.c8::before { 
+  border-color: rgba(100, 220, 180, 0.8);
+  height: 185px;
+  animation-duration: 3.6s;
+}
+
+/* Add subtle highlight to strings */
+.balloon::after {
+  content: '';
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 160px;
+  height: 100px;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(255, 255, 255, 0.1) 70%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+  z-index: 999;
+  clip-path: path('M 0,0 Q 8,30 -4,70 Q 12,110 -2,150 Q 8,190 0,200');
+  animation: flowingString 4.5s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* rise animation */
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(-5deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-30vh) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-60vh) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(-90vh) rotate(2deg);
+  }
+  90% {
+    transform: translateY(-120vh) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(-140vh) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+
+/* ----------------------------------------------------- */
+/* 🎉 COLORFUL CONFETTI                                  */
+/* ----------------------------------------------------- */
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-20px;
+  opacity:0.95;
+  animation:fall linear infinite;
+  border-radius: 2px;
+  z-index: 500;
+}
+
+/* Colorful confetti variations */
+.confetti.c1 { background: #ff6b8b; animation-duration: 4s; } /* Pink */
+.confetti.c2 { background: #6bff8b; animation-duration: 3.5s; } /* Green */
+.confetti.c3 { background: #6b8bff; animation-duration: 4.5s; } /* Blue */
+.confetti.c4 { background: #ffdd6b; animation-duration: 3.8s; } /* Yellow */
+.confetti.c5 { background: #d06bff; animation-duration: 4.2s; } /* Purple */
+.confetti.c6 { background: #ff8b6b; animation-duration: 3.7s; } /* Orange */
+.confetti.c7 { background: #6bffd0; animation-duration: 4.3s; } /* Teal */
+.confetti.c8 { background: #ff6bd0; animation-duration: 3.9s; } /* Magenta */
+.confetti.c9 { background: #8bff6b; animation-duration: 4.1s; } /* Lime */
+.confetti.c10 { background: #6bd0ff; animation-duration: 3.6s; } /* Sky Blue */
+
+/* Confetti shapes */
+.confetti:nth-child(odd) {
+  border-radius: 50%; /* Circle confetti */
+}
+
+.confetti:nth-child(3n) {
+  width: 8px;
+  height: 15px; /* Rectangle confetti */
+  border-radius: 3px;
+}
+
+.confetti:nth-child(5n) {
+  width: 12px;
+  height: 12px; /* Square confetti */
+  border-radius: 1px;
+}
+
+@keyframes fall{
+  0% { 
+    transform: translateY(0) rotate(0deg) translateX(0); 
+  }
+  25% { 
+    transform: translateY(25vh) rotate(90deg) translateX(20px); 
+  }
+  50% { 
+    transform: translateY(50vh) rotate(180deg) translateX(-15px); 
+  }
+  75% { 
+    transform: translateY(75vh) rotate(270deg) translateX(10px); 
+  }
+  100% { 
+    transform: translateY(110vh) rotate(360deg) translateX(-5px); 
+  }
+}
+
+
+/* ----------------------------------------------------- */
+/* ✨ SPARKLES (NEW)                                     */
+/* ----------------------------------------------------- */
+
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:twinkle 2s infinite;
+  z-index: 600;
+}
+
+/* Colorful sparkles */
+.sparkle:nth-child(odd) { background: #ffdd6b; } /* Gold */
+.sparkle:nth-child(even) { background: #6bffff; } /* Cyan */
+.sparkle:nth-child(3n) { background: #ff8bff; } /* Pink */
+.sparkle:nth-child(5n) { background: #8bff8b; } /* Green */
+
+@keyframes twinkle{
+  0%,100% { opacity:0; transform:scale(0.5); }
+  50%     { opacity:1; transform:scale(1.2); }
+}
+
+
+/* Responsive photo size */
+@media (max-width:520px){
+  .photo-frame{ width:200px; height:140px }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8) rotate(20deg); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.balloon.pop {
+  animation: pop 0.4s forwards;
+}
+
+
+
+

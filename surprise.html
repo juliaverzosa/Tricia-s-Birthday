@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday, Tricia!</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Centered title and caption */
+.birthday-header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+.birthday-header h1 {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 5rem;
+  font-weight: bold;
+  color: #214a62;
+  margin: 0;
+}
+.birthday-header p {
+    font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+
+
+  font-size: 1rem;
+  color: #6b7b8c;
+  margin: 2px 0 0 0;
+}
+/* style.css on surprise.html */
+body {
+  opacity: 0;
+  animation: fadeIn 1.2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Two-column layout for carousel + message */
+.bday-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.bday-carousel {
+  flex: 1 1 300px;
+  max-width: 500px;
+}
+.bday-message {
+  flex: 1 1 300px;
+  max-width: 800px;
+}
+.bday-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #214a62;
+}
+
+.bday-carousel h3,
+.bday-message h3 {
+  margin-top: 5px;  /* previously was default ~1em */
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  color: #214a62;
+}
+
+.bday-message p {
+
+  font-size: 15.5px;
+  color: #214a62;
+}
+
+/* Carousel adjustments */
+.bday-carousel .carousel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bday-carousel .photo-frame {
+  width: 500px;
+  height: 400px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(60,90,120,0.08);
+}
+.car-btn {
+  background: linear-gradient(90deg,#7ec8ff,#87cbff);
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.birthday-header p{
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+
+}
+@media (max-width:800px){
+  .bday-main { flex-direction: column; align-items: center; }
+  .bday-carousel .photo-frame { width: 250px; height: 160px; }
+}
+</style>
+</head>
+<body class="surprise-page">
+
+<!-- Floating balloons -->
+<div id="balloons" aria-hidden="true">
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+  <div class="balloon b5"></div>
+</div>
+
+<!-- Header -->
+<header class="birthday-header">
+  <h1>Happy Birthday, Tricia!</h1>
+  <!-- <p>December 13, 2025</p> -->
+</header>
+
+<!-- Main section: carousel + message -->
+<section class="bday-main">
+  <div class="bday-carousel card">
+    <!-- <h3 class="carousel-title">Memories</h3> -->
+    <div class="carousel">
+      <button class="car-btn" id="prev">◀</button>
+      <div class="photo-frame">
+        <img id="photo" src="assets/images/tr0.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr01.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr02.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr03.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr04.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr1.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr2.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr3.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr4.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr5.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr6.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr7.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr8.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr9.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr10.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr11.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr12.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr13.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr14.jpeg" alt="photo">
+        <img id="photo" src="assets/images/tr15.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr16.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr17.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr18.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr19.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr20.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr21.jpg" alt="photo">
+        <img id="photo" src="assets/images/tr22.jpg" alt="photo">
+    </div>
+      <button class="car-btn" id="next">▶</button>
+    </div>
+  </div>
+
+  <div class="bday-message card">
+    <h3 class="message-title">To my dearest best friend,</h3>
+    <p id="letterText">
+
+Lately we haven't been talking as much, kasi we're both very busy with our personal lives, especially school. But I want you to remember that I will always be your best friend, and you'll always be mine. I treasure our 6 years of friendship, and forever more to go.
+
+I know life hasn't been so easy for you sometimes. I know there are days when you may feel lonely, sad, or like you're not worthy of love. But you are—you are more than enough, and worthy of everything this world could offer. You are strong, brave, and capable of overcoming anything, and even when things feel heavy, you're never alone. I'll always be here to remind you of your worth and cheer you on.
+
+I am so happy jud that we were able to hang out last time—I was really happy that night! I hope we can do that more often in the future. Maybe when we graduate and have stable jobs, we can travel together, try new things, and explore everything.
+
+I just hope that even if you don't really look forward to your birthday, which is such a very special day, you can still smile and enjoy it. Spend your very, very, very special day surrounded by love and happiness from your family and friends.
+
+Thank you for fighting, for being alive, and for making it through another year. You are loved and cared for always. I love you sooooo much!!!
+
+Btw, you can pop the balloons hehe. Happiest birthday to you!
+    </p>
+  </div>
+</section>
+
+<!-- Music -->
+<audio id="bg-music" src="assets/music/hbd_music.mp3" loop autoplay></audio>
+<audio id="pop-sound" src="assets/music/pop.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

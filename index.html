@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="style.css">
+<title>Blow Candles</title>
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Cake at bottom */
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+#blowBtn {
+  margin-bottom: -20px; /* Space above cake */
+  padding: 14px 28px;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#29a2ff,#a7d9ff);
+  color: white;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  z-index: 10;
+
+  transition: transform 0.2s;
+}
+#blowBtn:hover {
+  transform: scale(1.10);
+}
+
+#cake {
+  width: 800px;   
+  margin-right: 250px;    /* Bigger cake */
+  max-width: 90%;
+  margin-bottom: 0;    /* No bottom margin */
+}
+@media (max-width:500px){
+  #cake {
+    width: 300px;      /* Scale down for small screens */
+  }
+  #blowBtn {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<button id="blowBtn">Blow Candles</button>
+<img id="cake" src="assets/images/cake.png" alt="Birthday Cake">
+
+<script>
+const blowBtn = document.getElementById('blowBtn');
+
+blowBtn.addEventListener('click', () => {
+  // Optional: play pop or candle sound
+  const popSound = new Audio('assets/music/blow.mp3');
+  popSound.play().catch(()=>{});
+
+  // Navigate to surprise page after a short delay
+  setTimeout(() => {
+    window.location.href = 'surprise.html';
+  }, 300); // 300ms delay to allow sound
+});
+</script>
+
+</body>
+</html>
